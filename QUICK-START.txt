@@ -1,0 +1,89 @@
+NIKO BROWSER — COMPLETE PROJECT / QUICK START (WINDOWS)
+======================================================
+
+IMPORTANT: This ZIP is arranged so package.json is directly in the folder you
+extract. Open PowerShell in that same folder. Do not cd into another nested
+niko-browser folder.
+
+1. Check Node.js and npm:
+   node -v
+   npm -v
+
+   Required: Node.js 22.12+ and npm 10+. Recommended: Node.js 24 LTS.
+
+2. Install everything:
+   npm install
+
+3. Open the project in VS Code:
+   code .
+
+4. Start the actual desktop browser:
+   npm run dev
+
+   A separate Niko Browser desktop window should open. Vite serves the local
+   interface on 127.0.0.1 for development; do not open that URL in Chrome as a
+   replacement for the Electron desktop app.
+
+5. Verify the project:
+   npm run check:electron
+   npm test
+   npm run check
+   npm run build
+
+   Or run all checks in one command:
+   npm run check:all
+
+6. Create a Windows installer:
+   npm run dist:win
+
+   Installer output is placed in release\.
+
+OPTIONAL GEMINI SETUP
+--------------------
+1. Create an API key in Google AI Studio.
+2. Open Niko > More > Settings.
+3. Enter the API key and model ID, then save.
+4. Open Niko AI to summarize a page, ask questions, or compare open tabs.
+
+The key is stored through Electron safeStorage in the main process. When you
+use Niko AI, extracted webpage text is sent to Google's Gemini API.
+
+CORE FEATURES
+-------------
+- Chromium website rendering using Electron WebContentsView
+- Multi-tab navigation, drag-and-drop tab reordering and custom favicons
+- Named, color-coded tab groups (right-click a tab)
+- Searchable command palette (Ctrl+K)
+- Reopen recently closed tabs (Ctrl+Shift+T)
+- Optional vertical tab sidebar and split-screen browsing
+- Session restore for normal tabs; private tabs are never restored
+- Bookmarks and history with encrypted local storage
+- Bookmark import/export (Netscape HTML and JSON)
+- Download manager with Save As prompts and Show in folder
+- Dark/light appearance, calm graphite/sage UI and subtle motion
+- Keyboard shortcuts and shortcut reference (Ctrl+/)
+- Niko AI, privacy centre, restricted tracker filtering and performance view
+- Crash notification with reload action
+
+SECURITY BOUNDARIES
+-------------------
+Remote websites have no Node.js integration or Niko preload bridge. Website
+renderers are sandboxed and context-isolated. Navigation is restricted to HTTP
+and HTTPS. Website permissions are denied unless explicitly allowed for the
+current in-memory session. Downloads are never launched automatically.
+Private tabs use a separate non-persistent session and are excluded from local
+history, bookmarks and session restoration.
+
+Niko is not unhackable or a security-audited replacement for a mainstream
+browser. See README.md for the complete security model and limitations.
+
+TROUBLESHOOTING
+---------------
+- ENOENT package.json: the terminal is not in the project root. Run
+  Get-ChildItem package.json and cd into the folder where it exists.
+- Black/empty window: wait for Vite and Electron to finish startup, then check
+  the terminal and the Niko window's DevTools Console for errors.
+- npm install failure: verify internet access, npm registry access and Node/npm
+  versions. Re-run npm install from the folder containing package.json.
+- If Windows blocks the setup script, run the commands above manually. The
+  script does not change Windows execution policy permanently.

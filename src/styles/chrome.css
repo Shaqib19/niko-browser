@@ -1,0 +1,92 @@
+/* The frame is one graphite surface; pages sit inside it as an inset sheet. */
+.app { display: flex; flex-direction: column; height: 100%; }
+.chrome { position: relative; flex: none; padding: 0 8px; user-select: none; }
+.workspace { flex: 1; min-height: 0; display: flex; gap: 8px; padding: 2px 8px 8px; }
+.content { flex: 1; min-width: 0; position: relative; overflow: hidden; border-radius: var(--radius); background: var(--surface); }
+
+.tab-strip { display: flex; align-items: center; gap: 4px; height: 40px; padding-top: 4px; }
+.tab-list { display: flex; align-items: center; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.tab-list::-webkit-scrollbar { display: none; }
+.tab { position: relative; display: flex; align-items: center; flex: 0 1 212px; min-width: 76px; height: 30px; padding-right: 4px; border-radius: 8px; color: var(--muted); transition: background .15s, color .15s; animation: tab-in .18s var(--ease); }
+@keyframes tab-in { from { opacity: 0; transform: translateY(4px); } }
+.tab:hover { background: var(--hover); color: var(--text); }
+.tab.active { background: var(--raised); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, .16); }
+.tab.in-split { background: var(--accent-soft); color: var(--text); }
+.tab.drop-target { outline: 2px dashed var(--accent); outline-offset: -2px; }
+.tab.grouped::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: 0; height: 2px; border-radius: 2px; background: var(--group); }
+.tab-main { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; height: 100%; padding: 0 4px 0 10px; border-radius: 8px; }
+.tab-title { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-align: left; text-overflow: ellipsis; }
+.tab-state { display: grid; color: var(--accent); }
+.tab-close { display: grid; place-items: center; width: 20px; height: 20px; flex: none; border-radius: 5px; opacity: 0; }
+.tab:hover .tab-close, .tab:focus-within .tab-close, .tab.active .tab-close { opacity: .75; }
+.tab-close:hover { background: var(--hover); opacity: 1 !important; }
+.group-label { display: flex; align-items: center; gap: 6px; flex: none; height: 22px; padding: 0 9px; border-radius: 6px; font-size: 12px; font-weight: 600; color: var(--group); background: color-mix(in srgb, var(--group) 16%, transparent); }
+.group-label span { font-weight: 400; opacity: .8; }
+
+.toolbar { display: flex; align-items: center; gap: 3px; height: 44px; }
+.address { flex: 1; min-width: 180px; display: flex; align-items: center; gap: 8px; height: 32px; margin: 0 8px; padding: 0 2px 0 11px; border-radius: 9px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .15s, background .15s; }
+.address:focus-within { background: var(--raised); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.address input:not([type]) { flex: 1; height: 100%; padding: 0; border: 0; background: none; outline: 0; }
+.address-icon { display: grid; color: var(--muted); }
+.address.private .address-icon { color: var(--accent); }
+.address-star { width: 28px; height: 28px; }
+.address-star.active svg { fill: currentColor; }
+.insecure { color: var(--danger); font-size: 12px; }
+.private-badge { margin-right: 6px; padding: 3px 9px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; }
+.app.is-private .chrome { box-shadow: inset 0 2px 0 var(--accent); }
+.with-badge { position: relative; display: inline-grid; }
+.badge { position: absolute; top: 0; right: 0; min-width: 14px; height: 14px; border-radius: 7px; background: var(--accent); color: var(--accent-text); font-size: 9px; font-weight: 700; display: grid; place-items: center; pointer-events: none; }
+
+.notice { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; padding: 2px 4px 2px 12px; border-radius: 8px; background: var(--raised); color: var(--danger); }
+.progress { position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px; overflow: hidden; }
+.progress::after { content: ''; position: absolute; inset: 0; width: 35%; border-radius: 2px; background: var(--accent); animation: load 1.1s ease-in-out infinite; }
+@keyframes load { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+
+.is-vertical .chrome .toolbar { height: 48px; }
+.sidebar { width: 216px; flex: none; display: flex; flex-direction: column; gap: 6px; min-height: 0; user-select: none; animation: slide-right .2s var(--ease); }
+@keyframes slide-right { from { opacity: 0; transform: translateX(-8px); } }
+.sidebar-new { display: flex; align-items: center; gap: 9px; height: 32px; flex: none; padding: 0 10px; border-radius: 8px; color: var(--muted); }
+.sidebar-new:hover { background: var(--hover); color: var(--text); }
+.tab-list.vertical { flex: 1; flex-direction: column; align-items: stretch; overflow: hidden auto; scrollbar-width: thin; }
+.tab-list.vertical .tab { flex: 0 0 32px; height: 32px; }
+.tab-list.vertical .tab.grouped::after { left: 0; right: auto; top: 7px; bottom: 7px; width: 2px; height: auto; }
+.tab-list.vertical .group-label { align-self: flex-start; flex: 0 0 22px; margin-top: 6px; }
+.sidebar-nav { display: flex; gap: 4px; flex: none; }
+.sidebar-nav button { flex: 1; display: grid; place-items: center; height: 32px; border-radius: 8px; color: var(--muted); }
+.sidebar-nav button:hover, .sidebar-nav button.active { background: var(--hover); color: var(--text); }
+
+.assistant { width: 340px; flex: none; display: flex; flex-direction: column; min-height: 0; border-radius: var(--radius); background: var(--surface); animation: slide-left .22s var(--ease); }
+@keyframes slide-left { from { opacity: 0; transform: translateX(12px); } }
+.assistant header { display: flex; align-items: center; justify-content: space-between; padding: 10px 10px 6px 16px; }
+.assistant h2 { font-size: 14px; }
+.assistant-body { flex: 1; overflow: auto; padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+.assistant-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.assistant form { padding: 10px 12px 12px; border-top: 1px solid var(--line); }
+.assistant-ask { display: flex; gap: 6px; }
+.assistant-ask input:not([type]) { flex: 1; }
+.assistant form p { margin-top: 8px; font-size: 11px; color: var(--muted); }
+.notice-box { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px; border-radius: 8px; background: var(--hover); }
+.answer small { display: block; margin-bottom: 6px; color: var(--muted); }
+.answer div { white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; line-height: 1.6; }
+.skeleton { display: grid; gap: 9px; }
+.skeleton i { height: 10px; border-radius: 5px; background: var(--hover); animation: pulse 1.2s ease-in-out infinite alternate; }
+.skeleton i:nth-child(2) { width: 92%; } .skeleton i:nth-child(3) { width: 80%; } .skeleton i:nth-child(4) { width: 55%; }
+@keyframes pulse { from { opacity: .35; } }
+
+@media (max-width: 1100px) { .sidebar { width: 184px; } .assistant { width: 300px; } }
+
+/* Colour and motion */
+.app { background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 10%, var(--frame)), var(--frame) 45%, color-mix(in srgb, var(--peach) 7%, var(--frame))); }
+.tab { transition: background .2s, color .2s, translate .2s var(--ease); }
+.tab:hover { translate: 0 -1px; }
+.tab.active { background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 24%, var(--raised)), color-mix(in srgb, var(--peach) 13%, var(--raised))); }
+.icon-button:not(:disabled):hover svg { animation: nudge .35s var(--ease); }
+@keyframes nudge { 40% { transform: translateY(-2px) scale(1.12); } }
+.address { transition: box-shadow .2s, background .2s; }
+.address:focus-within { box-shadow: inset 0 0 0 1.5px var(--accent), 0 0 0 4px var(--accent-soft); }
+.progress::after { background: var(--glow); }
+.sidebar-new { background: var(--accent-soft); color: var(--text); }
+.sidebar-nav button { transition: background .2s, color .2s, translate .2s var(--ease); }
+.sidebar-nav button:hover { translate: 0 -2px; color: var(--accent); }
+.assistant h2 { color: var(--accent); }
+.answer { animation: page-in .4s; }

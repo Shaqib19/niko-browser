@@ -1,0 +1,27 @@
+NIKO BROWSER - SETUP ON WINDOWS
+
+1. Install Node.js (LTS, version 22.12 or newer) from https://nodejs.org
+   Keep the default options. If Node is already installed, skip this.
+
+2. Right-click the zip file > Extract All. Do not run it from inside the zip.
+   Extract to a NEW folder so your old project stays as a backup.
+
+3. Open the extracted "niko-browser" folder and double-click START-NIKO.bat
+   The first run downloads what it needs (a few minutes, internet required).
+   Later runs start much faster.
+
+USING VS CODE INSTEAD
+   File > Open Folder > niko-browser, then Terminal > New Terminal:
+     npm ci
+     npm run build
+     npm start
+
+MAKE AN INSTALLER (.exe)
+     npm run dist:win
+   The installer appears in the "release" folder.
+
+IF SOMETHING FAILS
+   - "node is not recognized": restart the computer after installing Node.js.
+   - "running scripts is disabled" in the VS Code terminal: type npm.cmd
+     in place of npm.
+   - Anything else: copy the full error text and send it to get help.

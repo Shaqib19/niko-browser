@@ -1,0 +1,17 @@
+export const SHORTCUTS: [string, string][] = [
+  ['New tab', 'Ctrl + T'],
+  ['New private tab', 'Ctrl + Shift + N'],
+  ['Close tab', 'Ctrl + W'],
+  ['Reopen closed tab', 'Ctrl + Shift + T'],
+  ['Next or previous tab', 'Ctrl + (Shift) + Tab'],
+  ['Focus address bar', 'Ctrl + L'],
+  ['Search tabs and commands', 'Ctrl + K'],
+  ['Reload', 'Ctrl + R'],
+  ['Bookmark page', 'Ctrl + D'],
+  ['Mute tab', 'Ctrl + M'],
+  ['History', 'Ctrl + H'],
+  ['Downloads', 'Ctrl + J'],
+  ['Niko AI panel', 'Ctrl + Shift + A'],
+  ['Vertical tabs', 'Ctrl + Shift + B'],
+  ['This list', 'Ctrl + /'],
+];
